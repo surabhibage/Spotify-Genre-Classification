@@ -58,3 +58,26 @@ Like logistic regression, the class weights had made the RNN
 over-predict small genres (high recall but low precision, and 
 for the test set, country 0.68 recall / 0.21 precision, reggae 0.57 / 0.11).
 Similarly to the other models as well (such as lr), the genres pop and world stayed weak.
+
+
+##### MLP #####
+
+The final model had 13 audio features
+(key and time_signature were one-hot encoded, 28 input columns), hidden layers 128 -> 64 -> 32,
+lr 0.001, square-root class weights, and restored from epoch 32.
+
+Validation: accuracy 48.49%, macro F1: 0.400 (macro precision 0.398, macro recall 0.423)
+Test: not evaluated yet in mlp.ipynb (the test split was reserved for final evaluation)
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Best genres (validation F1): electronic_dance 0.65, chill_jazz_classical 0.60, rock_metal 0.55, latin 0.46
+Worst genres (validation F1): world 0.21, reggae 0.26, hiphop_rnb 0.26, indie_folk 0.27
+(F1 here was calculated from the notebook's per-genre validation precision and recall)
+
+Full class weights had made the MLP over-predict small genres the same way as lr and the RNN
+(validation: reggae 0.62 recall / 0.14 precision, country 0.64 / 0.23). Square-root weights
+were gentler, so recall on small genres dropped some but precision went up
+(reggae 0.39 / 0.20, country 0.50 / 0.32), and accuracy went from 43.01% -> 48.49%.
+Like the other models, world stayed weak (recall 0.16), and pop stayed
+in the lower half of genres (validation F1 0.34).

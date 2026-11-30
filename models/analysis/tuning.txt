@@ -35,3 +35,26 @@ were the best parameters. One thing with lr 0.001 is that a larger
 hidden size had helped with getting a better f1 score, and with
 lr 0.01, the training became unstable at larger sizes 
 and the model mostly predicted one genre.
+
+
+##### MLP #####
+Each run used lr 0.001, batch size 256, dropout 0.1, and early stopping
+with a patience of 8 epochs (validation macro F1):
+
+10 features, 64 -> 32:        unweighted -> 0.315, full weights -> 0.338
+10 features, 128 -> 64:       unweighted -> 0.340, full weights -> 0.356
+10 features, 128 -> 64 -> 32: unweighted -> 0.347, full weights -> 0.354
+
+Wider hidden layers had helped both settings (64 -> 32 to 128 -> 64), but adding a third
+layer had only helped the unweighted model slightly, and the full weights model
+stayed about the same (0.356 vs 0.354).
+
+The features included adding key, mode and time_signature to the 10 core audio features
+(128 -> 64 -> 32, full weights) which helped the macro F1, going from 0.354 to 0.366.
+Raising the epoch cap from 50 to 100 had no effect, since both runs stopped early at epoch 39
+and restored the same best epoch (31).
+
+Class weights: switching from full weights to square-root weights
+gave the largest gain, going from 0.366 to 0.400 for macro-f1 (validation accuracy 43.01% -> 48.49%).
+After all the iterations, 13 features, 128 -> 64 -> 32 with square-root weights (0.400)
+were the best parameters.

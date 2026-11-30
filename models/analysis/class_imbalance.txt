@@ -32,4 +32,8 @@ RNN (hidden size 64, lr 0.001)
 - Accuracy 47% -> 39%, macro F1 0.31 -> 0.32
 - Recall: reggae 0.03 -> 0.61, indie_folk 0.02 -> 0.36, country 0.21 -> 0.52
 
+MLP (hidden layers 64 -> 32, lr 0.001)
+- Accuracy 47% -> 41%, macro F1 0.32 -> 0.34
+- Recall: reggae 0.02 -> 0.64, indie_folk 0.06 -> 0.46, country 0.25 -> 0.59
+
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

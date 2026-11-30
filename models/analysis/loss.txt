@@ -26,3 +26,19 @@ The gap between training and validation loss additionally grew from
 about 0.01 to 0.10, which shows mild overfitting starting near the end. The validation
 loss never clearly rose, so 20 epochs was a reasonable stopping point, and training longer
 would likely give little improvement on validation.
+
+##### MLP #####
+
+Loss: cross-entropy with square-root class weights (the square root of each balanced
+weight) with AdamW optimizer. The MLP ran with a learning rate at 0.001 and hidden layers
+128 -> 64 -> 32 (ReLU, dropout 0.1), with each batch size being 256, over a cap of 100 epochs.
+
+Early stopping: training stopped after 8 epochs without an improvement in validation macro F1,
+and the weights were restored from the best epoch. The run stopped at epoch 40 and restored epoch 32.
+
+Training curves: The training loss had decreased steadily across all 40 epochs (about 1.92 -> 1.58),
+while validation macro F1 rose quickly early on (0.29 -> 0.37 by epoch 15) and then
+leveled off around 0.39-0.40 over the last ~10 epochs. Validation loss was not recorded
+in the notebook, so the overfitting gap could not be checked the same way as the RNN, but
+since validation macro F1 stopped improving while training loss kept dropping, more
+epochs would likely give little improvement on validation.
