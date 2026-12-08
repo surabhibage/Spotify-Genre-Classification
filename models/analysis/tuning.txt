@@ -1,39 +1,39 @@
 ##### Logistic Regression #####
 
-The features included adding key, mode and time_signature to the 10 core audio features 
-which slightly helped the validation accuracy and macro f1, going 
-from 41.44% to 41.78% (val acc), and 0.240 to 0.252 for macro-f1.
+The features included adding key, mode and time_signature to the 10 core audio features
+which slightly helped the validation accuracy and macro f1, going
+from 46.12% to 46.44% (val acc), and 0.287 to 0.295 for macro-f1.
 
-Regularization: The C in {0.01, 0.1, 1, 10, 100} had all gave about 
-the same validation accuracy (41.75-41.78%) and macro F1 (0.242-0.252),
-but the best result came at C = 10.
+Regularization: The C in {0.01, 0.1, 1, 10, 100} had all gave about
+the same validation accuracy (46.41-46.44%) and macro F1 (0.288-0.295),
+but the best result came at C = 0.1.
 
 ##### Random Forest #####
 
-min_samples_leaf in {1, 3, 5, 10} x max_features in {sqrt, 0.5, 1.0}, 
+min_samples_leaf in {1, 3, 5, 10} x max_features in {sqrt, 0.5, 1.0},
 with and without class weights (validation macro F1):
-From the iterations of rf, smaller leaves were better at 
-about 0.47 at leaf 1-3, down to about 0.43 at leaf 10, and
-the best unweighted was leaf 1 with sqrt (0.466), and the best 
-balanced was leaf 1 with max_features 0.5 (0.474).
+From the iterations of rf, smaller leaves were better at
+about 0.52 at leaf 1-3, down to about 0.48 at leaf 10, and
+the best unweighted was leaf 1 with 0.5 (0.505), and the best
+balanced was leaf 3 with max_features sqrt (0.519).
 
-The n estimators in {100, 200, 300, 400, 500} had 
-scores that ranged from 0.468-0.474, so the number of trees
-had not mattered that much, and 200 was the ideal n (0.474).
+The n estimators in {100, 200, 300, 400, 500} had
+scores that ranged from 0.514-0.523, so the number of trees
+had not mattered that much, and 400 was the ideal n (0.523).
 
 
 ##### RNN ####
-Each combination was trained for 20 epochs with 
+Each combination was trained for 20 epochs with
 balanced class weights (validation macro F1):
 
-hidden 32:  lr 0.01 -> 0.299, lr 0.001 -> 0.312
-hidden 64:  lr 0.01 -> 0.166, lr 0.001 -> 0.321
-hidden 128: lr 0.01 -> 0.072, lr 0.001 -> 0.349
+hidden 32:  lr 0.01 -> 0.349, lr 0.001 -> 0.346
+hidden 64:  lr 0.01 -> 0.169, lr 0.001 -> 0.370
+hidden 128: lr 0.01 -> 0.047, lr 0.001 -> 0.399
 
-After all the iterations, hidden size 128 and lr 0.001 (0.349) 
-were the best parameters. One thing with lr 0.001 is that a larger 
+After all the iterations, hidden size 128 and lr 0.001 (0.399)
+were the best parameters. One thing with lr 0.001 is that a larger
 hidden size had helped with getting a better f1 score, and with
-lr 0.01, the training became unstable at larger sizes 
+lr 0.01, the training became unstable at larger sizes
 and the model mostly predicted one genre.
 
 
@@ -41,20 +41,20 @@ and the model mostly predicted one genre.
 Each run used lr 0.001, batch size 256, dropout 0.1, and early stopping
 with a patience of 8 epochs (validation macro F1):
 
-10 features, 64 -> 32:        unweighted -> 0.315, full weights -> 0.338
-10 features, 128 -> 64:       unweighted -> 0.340, full weights -> 0.356
-10 features, 128 -> 64 -> 32: unweighted -> 0.347, full weights -> 0.354
+10 features, 64 -> 32:        unweighted -> 0.372, full weights -> 0.393
+10 features, 128 -> 64:       unweighted -> 0.392, full weights -> 0.409
+10 features, 128 -> 64 -> 32: unweighted -> 0.384, full weights -> 0.413
 
 Wider hidden layers had helped both settings (64 -> 32 to 128 -> 64), but adding a third
-layer had only helped the unweighted model slightly, and the full weights model
-stayed about the same (0.356 vs 0.354).
+layer had only helped the full weights model slightly (0.409 vs 0.413), and the unweighted model
+went down (0.392 vs 0.384).
 
 The features included adding key, mode and time_signature to the 10 core audio features
-(128 -> 64 -> 32, full weights) which helped the macro F1, going from 0.354 to 0.366.
-Raising the epoch cap from 50 to 100 had no effect, since both runs stopped early at epoch 39
-and restored the same best epoch (31).
+(128 -> 64 -> 32, full weights) which helped the macro F1, going from 0.413 to 0.416.
+Raising the epoch cap from 50 to 100 had no effect, since both runs stopped early at epoch 40
+and restored the same best epoch (32).
 
 Class weights: switching from full weights to square-root weights
-gave the largest gain, going from 0.366 to 0.400 for macro-f1 (validation accuracy 43.01% -> 48.49%).
-After all the iterations, 13 features, 128 -> 64 -> 32 with square-root weights (0.400)
+gave the largest gain, going from 0.416 to 0.455 for macro-f1 (validation accuracy 47.88% -> 53.61%).
+After all the iterations, 13 features, 128 -> 64 -> 32 with square-root weights (0.455)
 were the best parameters.
