@@ -1,0 +1,10 @@
+##### Run Times #####
+
+All models were run on Google Colab with a T4 GPU.
+
+Logistic Regression: 57s
+Random Forest: 29m 27s
+RNN: 8m 11s
+MLP: 6m 37s
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
