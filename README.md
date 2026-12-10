@@ -1,6 +1,6 @@
 # Spotify Track Genre Classification
 
-This CS 171 project predicts a Spotify track's genre group from audio features such as danceability, energy, acousticness, and tempo. It compares four multiclass classifiers across ten genre groups.
+This CS 171 project predicts a Spotify track's genre group from audio features such as danceability, energy, acousticness, and tempo. It compares four multiclass classifiers across nine genre groups.
 
 ## Run the project locally
 
@@ -18,9 +18,20 @@ Download and prepare the data.
 python "preprocessing_&_eda/preprocessing.py"
 ```
 
-The script downloads the [Spotify Tracks Dataset](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset) from Hugging Face, maps detailed genre labels to broader groups, drops missing rows and duplicate track IDs, and excludes the kids group. It writes stratified 80% training, 10% validation, and 10% test splits to `data/train.csv`, `data/validation.csv`, and `data/test.csv`.
+The script downloads the [Spotify Tracks Dataset](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset) from Hugging Face, maps detailed genre labels to broader groups, drops missing rows and duplicate track IDs, and excludes the kids and world groups. It writes stratified 80% training, 10% validation, and 10% test splits to `data/train.csv`, `data/validation.csv`, and `data/test.csv`.
 
 Open the notebooks in an editor that supports Jupyter, select the `.venv` kernel, and run the cells from top to bottom.
+
+## Repository structure
+
+| Path | Contents |
+| --- | --- |
+| [`preprocessing_&_eda/`](preprocessing_%26_eda/) | Dataset download and cleaning script, stratified split generation, and exploratory analysis notebook. |
+| `data/` | Raw Spotify CSV and generated training, validation, and test CSVs. The preprocessing script creates this directory locally. |
+| [`models/`](models/) | Training notebooks for the four classifiers, the random forest feature comparison, and ten-fold cross-validation. |
+| [`models/analysis/`](models/analysis/) | Held-out test evaluation notebook and notes on metrics, tuning, class imbalance, loss, and runtimes. |
+| [`models/saved_models/`](models/saved_models/) | Saved model weights and preprocessing artifacts used by the evaluation notebook. |
+| [`requirements.txt`](requirements.txt) | Python dependencies for preprocessing, model training, and running the notebooks. |
 
 ## Notebooks
 
@@ -32,6 +43,7 @@ Open the notebooks in an editor that supports Jupyter, select the `.venv` kernel
 | [Random forest feature comparison](models/random_forest_feature_comparison.ipynb) | Compare ten baseline audio features with an expanded set that adds key, mode, and time signature. |
 | [Multilayer perceptron](models/mlp.ipynb) | Compare neural network architectures, class weights, and feature sets. |
 | [Recurrent neural network](models/rnn.ipynb) | Train a recurrent network over the ordered audio features for each track. |
+| [One-vs-rest cross-validation](models/one_vs_rest_cross_validation.ipynb) | Evaluate the four classifiers on ten shared folds across nine genres. |
 
 ## Evaluation
 
