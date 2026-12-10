@@ -37,8 +37,6 @@ Open the notebooks in an editor that supports Jupyter, select the `.venv` kernel
 
 The model notebooks use the shared fixed split. The validation set supports choices such as hyperparameters and training checkpoints. The test set is reserved for final evaluation. Macro F1 gives each genre equal weight, which helps when genres have different numbers of tracks.
 
-The [cross-validation notebook](https://github.com/surabhibage/cs-171-final-project/blob/one-vs-rest-cross-validation/models/one_vs_rest_cross_validation.ipynb) is on the `one-vs-rest-cross-validation` branch. It combines the three CSVs into a single pool and rotates ten shared folds through training, validation, and test roles. For each model and test fold, it treats each genre as positive in turn and computes average precision from that genre's predicted probability. The notebook reports the mean and standard deviation across folds for each genre.
-
 ## Saved models
 
-The notebooks train models from the prepared CSVs using scikit-learn and PyTorch. The `surabhi` branch includes a serialized random forest at `models/saved_models/random_forest.joblib`. Running the notebooks does not require this file or an external pretrained model. The MLP restores its best checkpoint from memory during training.
+The training notebooks use scikit-learn and PyTorch to fit models on the prepared CSVs. The [model evaluation notebook](models/analysis/model_evaluation.ipynb) loads project-trained logistic regression, MLP, and RNN artifacts from `models/saved_models/` and scores them on the test split. It also evaluates the random forest when `random_forest.joblib` is available. To generate that file locally, run the [random forest notebook](models/random_forest.ipynb) from the `models/` directory and run its export cell. Git ignores the random forest file because of its size.
