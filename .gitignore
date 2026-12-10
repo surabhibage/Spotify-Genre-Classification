@@ -19,3 +19,5 @@ __pycache__/
 /data/
 
 .DS_Store
+# Large model files (over GitHub 100MB limit)
+models/saved_models/random_forest.joblib

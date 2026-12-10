@@ -1,44 +1,44 @@
 ##### Logistic Regression #####
 
-Final model: 13 audio features 
-(key and time_signature were one-hot encoded), C = 10 with balanced class weights.
+Final model: 13 audio features
+(key and time_signature were one-hot encoded), C = 0.1 with balanced class weights.
 
-Validation: accuracy 36.01%, macro F1: 0.289
-Test: accuracy 37.04%, macro F1: 0.300, weighted F1: 0.38
+Validation: accuracy 40.33%, macro F1: 0.334
+Test: accuracy 40.37%, macro F1: 0.336, weighted F1: 0.43
 
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Best genres (test F1): chill_jazz_classical 0.54, electronic_dance 0.54, rock_metal 0.50,latin 0.45
-Worst genres (test F1): pop 0.10, world 0.10, hiphop_rnb 0.15, reggae 0.15
+Best genres (test F1): chill_jazz_classical 0.57, electronic_dance 0.57, rock_metal 0.51,latin 0.44
+Worst genres (test F1): pop 0.12, reggae 0.15, hiphop_rnb 0.16, indie_folk 0.21
 
-Class weights had traded accuracy for a better macro F1 (validation: 41.78% -> 36.01% accuracy, 0.252 -> 0.289 macro F1), 
-while recall on the small genres had a large gain (reggae 0.01 -> 0.49, indie_folk 0.01 -> 0.39, country 0.20 -> 0.53). 
-owever, their precision stayed low (reggae 0.09 on test), 
+Class weights had traded accuracy for a better macro F1 (validation: 46.44% -> 40.33% accuracy, 0.295 -> 0.334 macro F1),
+while recall on the small genres had a large gain (reggae 0.04 -> 0.54, indie_folk 0.02 -> 0.39, country 0.17 -> 0.57).
+owever, their precision stayed low (reggae 0.09 on test),
 so it means the model had over-predicted them.
 
-From this, both pop and world stayed weak either way, most likely because 
-their audio features have some overlap with other genres.
+From this, pop stayed weak either way, most likely because
+its audio features have some overlap with other genres.
 
 
 ##### Random Forest #####
 
-Final model: 10 audio features, 200 trees, min_samples_leaf = 1, max_features = 0.5,
+Final model: 10 audio features, 400 trees, min_samples_leaf = 3, max_features = sqrt,
 balanced_subsample class weights
 
-Validation: accuracy 56%, macro F1: 0.47
-Test: accuracy 57%, macro F1: 0.48, weighted F1: 0.56
+Validation: accuracy 60%, macro F1: 0.52
+Test: accuracy 59%, macro F1: 0.50, weighted F1: 0.59
 
-Best genres (test F1): electronic_dance 0.69, chill_jazz_classical 0.67, rock_metal 0.62, latin 0.59
-Worst genres (test F1): reggae 0.26, indie_folk 0.30, world 0.34, hiphop_rnb 0.40
+Best genres (test F1): electronic_dance 0.72, chill_jazz_classical 0.68, rock_metal 0.62, latin 0.56
+Worst genres (test F1): reggae 0.31, hiphop_rnb 0.33, indie_folk 0.37, pop 0.44
 
-Note: only world stayed weak here, not alongside pop
+Note: pop did not stay weak here, unlike logistic regression
 
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Class weights helped only slightly: with the same settings, validation macro F1 was 0.465
-unweighted vs 0.474 balanced. Small genres still have low recall (test: reggae 0.18,
-indie_folk 0.22), but their precision is much higher than in logistic regression (reggae
-0.45 vs 0.09), so the forest's predictions of small genres are more often correct.
+Class weights helped only slightly: with the same settings, validation macro F1 was 0.495
+unweighted vs 0.519 balanced. Small genres still have low recall (test: reggae 0.30,
+indie_folk 0.33), but their precision is much higher than in logistic regression (reggae
+0.33 vs 0.09), so the forest's predictions of small genres are more often correct.
 
 
 ##### RNN #####
@@ -46,15 +46,37 @@ indie_folk 0.22), but their precision is much higher than in logistic regression
 The final model had 13 audio features at hidden size 128 and lr 0.001,
 over 20 epochs with balanced class weights.
 
-Validation: accuracy 41%, macro F1: 0.35
-Test: accuracy 42%, macro F1: 0.35, weighted F1: 0.44
+Validation: accuracy 46%, macro F1: 0.40
+Test: accuracy 45%, macro F1: 0.39, weighted F1: 0.48
 
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Best genres (test F1): chill_jazz_classical 0.61, electronic_dance 0.61, rock_metal 0.52, latin 0.47
-Worst genres (test F1): reggae 0.18, indie_folk 0.19, world 0.21, pop 0.22
+Best genres (test F1): electronic_dance 0.64, chill_jazz_classical 0.61, rock_metal 0.51, latin 0.45
+Worst genres (test F1): indie_folk 0.21, hiphop_rnb 0.21, reggae 0.22, pop 0.29
 
-Like logistic regression, the class weights had made the RNN 
-over-predict small genres (high recall but low precision, and 
-for the test set, country 0.68 recall / 0.21 precision, reggae 0.57 / 0.11).
-Similarly to the other models as well (such as lr), the genres pop and world stayed weak.
+Like logistic regression, the class weights had made the RNN
+over-predict small genres (high recall but low precision, and
+for the test set, country 0.63 recall / 0.24 precision, reggae 0.62 / 0.13).
+Similarly to the other models as well (such as lr), the genre pop stayed weak.
+
+
+##### MLP #####
+
+The final model had 13 audio features
+(key and time_signature were one-hot encoded, 28 input columns), hidden layers 128 -> 64 -> 32,
+lr 0.001, square-root class weights, and restored from epoch 38.
+
+Validation: accuracy 53.61%, macro F1: 0.455 (macro precision 0.451, macro recall 0.484)
+Test: accuracy 53.0%, macro F1: 0.443, weighted F1: 0.53 (from model_evaluation.ipynb)
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Best genres (test F1): electronic_dance 0.67, chill_jazz_classical 0.63, rock_metal 0.57, latin 0.50
+Worst genres (test F1): hiphop_rnb 0.26, indie_folk 0.27, reggae 0.28, pop 0.38
+
+Full class weights had made the MLP over-predict small genres the same way as lr and the RNN
+(validation: reggae 0.56 recall / 0.14 precision, indie_folk 0.43 / 0.19). Square-root weights
+were gentler, so recall on small genres dropped some but precision went up
+(reggae 0.42 / 0.23, indie_folk 0.40 / 0.23), and accuracy went from 47.88% -> 53.61%.
+Like the other models, pop stayed
+in the lower half of genres (validation F1 0.34).
