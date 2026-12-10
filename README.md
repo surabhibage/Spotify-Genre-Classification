@@ -18,7 +18,7 @@ Download and prepare the data.
 python "preprocessing_&_eda/preprocessing.py"
 ```
 
-The script downloads the Spotify Tracks Dataset from Hugging Face, maps detailed genre labels to broader groups, drops missing rows and duplicate track IDs, and excludes the kids group. It writes stratified 80% training, 10% validation, and 10% test splits to `data/train.csv`, `data/validation.csv`, and `data/test.csv`.
+The script downloads the [Spotify Tracks Dataset](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset) from Hugging Face, maps detailed genre labels to broader groups, drops missing rows and duplicate track IDs, and excludes the kids group. It writes stratified 80% training, 10% validation, and 10% test splits to `data/train.csv`, `data/validation.csv`, and `data/test.csv`.
 
 Open the notebooks in an editor that supports Jupyter, select the `.venv` kernel, and run the cells from top to bottom.
 
