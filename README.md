@@ -1,5 +1,7 @@
 # Spotify Track Genre Classification
 
+[GitHub repository](https://github.com/surabhibage/cs-171-final-project)
+
 This CS 171 project predicts a Spotify track's genre group from audio features such as danceability, energy, acousticness, and tempo. It compares four multiclass classifiers across nine genre groups.
 
 ## Run the project locally
